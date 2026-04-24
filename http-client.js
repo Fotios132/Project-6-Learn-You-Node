@@ -1,27 +1,26 @@
-// The program gets data from a URL and prints it to the console simple
+
 // Node.js HTTP
 // https://nodejs.org/api/http.html
 
-// A program designed to get data from URL and print it   
-// First we import the built-in HTTP from Node.js to make then request
+// This program was designed to  get the URLs data and print it
 const http = require('http');
-// We then get the url from command line arguemnts
+// get URL from command line
 const url = process.argv[2];
-// Send a GET request to the provided URL
+// Will send a GEY request to the URL and print
 http.get(url, function(response) {
 
-    // We then need to set the encoding of the response or we get a buffer
+    // To get readable text instead of buffers we need to encode
     response.setEncoding('utf8');
-    // When data is received, print it to console
+    // data is printed as its received
     response.on('data', function(data) {
         console.log(data);
     });
-    // Once data is received we  basicly just need to know the response
-    response.on('end', function() {
-        console.log('Response finished');
-    });
+
+
+
+
 }).on('error', function(err) {
-    // For safety we will use error handling to catch errors like invalid url
+    // Error handling to prevent program from crashing and from bad URLs
     console.error('Error:', err.message);
 
 
